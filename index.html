@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIRC MOTO | Precision Timing Engineering</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;600;900&display=swap');
+        :root { --hirc-red: #E30613; }
+        body { background-color: #ffffff; font-family: 'Inter', sans-serif; color: #1a1a1a; overflow-x: hidden; scroll-behavior: smooth; }
+        .font-racing { font-family: 'Orbitron', sans-serif; }
+        .white-studio { background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 50px 50px; }
+        .nav-blur { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid #f0f0f0; }
+        .view-active { background-color: var(--hirc-red); color: white; border-color: var(--hirc-red); }
+        .price-b2b { display: none; color: var(--hirc-red); font-weight: 800; font-size: 0.8rem; }
+        .studio-card { border: 1px solid #f2f2f2; border-radius: 3rem; background: #fff; transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .studio-card:hover { transform: translateY(-15px); box-shadow: 0 50px 100px -20px rgba(0,0,0,0.08); }
+    </style>
+</head>
+<body class="white-studio">
+
+    <nav class="nav-blur fixed w-full z-[1000]">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="images/hirc_logo.png" alt="HIRC MOTO" class="h-12 w-auto">
+                <span class="font-racing font-black text-2xl italic tracking-tighter uppercase">HIRC <span class="text-red-600">MOTO</span></span>
+            </div>
+            
+            <div class="hidden lg:flex bg-zinc-100 p-1 rounded-full border border-zinc-200 shadow-inner">
+                <button onclick="switchView('b2c')" id="btn-b2c" class="view-btn view-active px-8 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all">Rider 客戶</button>
+                <button onclick="switchView('b2b')" id="btn-b2b" class="view-btn px-8 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all text-zinc-400">Dealer 加盟商</button>
+            </div>
+
+            <div class="flex items-center space-x-6 text-[11px] font-bold uppercase tracking-widest">
+                <div class="flex items-center space-x-4 border-r pr-8 font-racing text-xs">
+                    <button onclick="switchLang('zh')" id="btn-zh" class="text-red-600">TW</button>
+                    <button onclick="switchLang('en')" id="btn-en" class="text-zinc-300">EN</button>
+                </div>
+                <a href="#contact" class="bg-red-600 text-white px-8 py-3 rounded-full hover:bg-black transition-all shadow-lg shadow-red-200">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center text-center px-4 pt-24">
+        <div class="parallax-content" data-aos="fade-up" data-aos-duration="1500">
+            <h3 class="font-racing text-red-600 text-[10px] tracking-[1.5em] mb-8 uppercase" data-key="hero_sub">The Science of Power</h3>
+            <h1 class="text-6xl md:text-[10rem] font-black italic uppercase tracking-tighter leading-[0.8] mb-12 text-zinc-900">
+                <span data-key="hero_title_1">正時</span><br><span class="text-red-600" data-key="hero_title_2">驅動</span>
+            </h1>
+            <p class="text-zinc-400 text-sm md:text-2xl tracking-[0.5em] font-light italic mb-12" data-key="hero_slogan">數據是我們唯一的信仰</p>
+            <div class="flex justify-center gap-6">
+                <a href="https://shopee.tw/hircmoto" target="_blank" class="px-14 py-6 bg-zinc-900 text-white font-black uppercase tracking-widest rounded-full hover:bg-red-600 transition" data-key="btn_tw">台灣訂購據點</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="tech" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-3 gap-12">
+            <div class="studio-card p-12 flex flex-col h-full" data-aos="fade-up">
+                <h4 class="text-red-600 font-racing text-[10px] tracking-widest mb-6">01 / CVT LOGIC</h4>
+                <h3 class="text-3xl font-black italic mb-6" data-key="p1_title">正時傳動系統</h3>
+                <p class="text-zinc-500 text-sm leading-relaxed mb-10 flex-grow" data-key="p1_desc">專利正時滑道優化變速時機，徹底解決 DRG/KRV 起步抖動與變速空洞。每一組皆經過高精度動平衡校正。</p>
+                <div class="mb-8">
+                    <span class="text-3xl font-racing font-black text-zinc-900">$ 6,xxx</span>
+                    <span class="price-b2b uppercase tracking-widest mt-2 block italic">經銷商批量報價請洽詢</span>
+                </div>
+                <button class="w-full py-4 border border-zinc-200 rounded-2xl font-black uppercase text-xs tracking-widest hover:border-black transition">View Specs</button>
+            </div>
+            <div class="studio-card p-12 flex flex-col h-full" data-aos="fade-up" data-aos-delay="100">
+                <h4 class="text-red-600 font-racing text-[10px] tracking-widest mb-6">02 / EXHAUST FLOW</h4>
+                <h3 class="text-3xl font-black italic mb-6" data-key="p2_title">性能排氣前段</h3>
+                <p class="text-zinc-500 text-sm leading-relaxed mb-10 flex-grow" data-key="p2_desc">文氏效應管徑設計。白鐵材質配合精確回壓數據，解決改裝管低轉虛弱，大幅提升中尾速延伸表現。</p>
+                <div class="mb-8">
+                    <span class="text-3xl font-racing font-black text-zinc-900">$ 2,xxx</span>
+                    <span class="price-b2b uppercase tracking-widest mt-2 block italic">B2B 零件供應方案</span>
+                </div>
+                <button class="w-full py-4 border border-zinc-200 rounded-2xl font-black uppercase text-xs tracking-widest hover:border-black transition">Flow Data</button>
+            </div>
+            <div class="studio-card p-12 flex flex-col h-full" data-aos="fade-up" data-aos-delay="200">
+                <h4 class="text-red-600 font-racing text-[10px] tracking-widest mb-6">03 / ENGINE CORE</h4>
+                <h3 class="text-3xl font-black italic mb-6" data-key="p3_title">競技引擎套件</h3>
+                <p class="text-zinc-500 text-sm leading-relaxed mb-10 flex-grow" data-key="p3_desc">包含強化缸頭、凸輪軸。為追求極致動力的店家提供穩定輸出模組，通過 100 小時連續耐用度測試。</p>
+                <div class="mb-8">
+                    <span class="text-3xl font-racing font-black text-zinc-900">Custom</span>
+                    <span class="price-b2b uppercase tracking-widest mt-2 block italic">技術授權加盟專案</span>
+                </div>
+                <button class="w-full py-4 border border-zinc-200 rounded-2xl font-black uppercase text-xs tracking-widest hover:border-black transition">Dyno Chart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 bg-zinc-50 px-6 border-y border-zinc-100">
+        <div class="max-w-4xl mx-auto bg-white p-12 md:p-24 rounded-[4rem] shadow-premium border border-zinc-100" data-aos="zoom-in">
+            <h3 class="text-4xl font-black italic text-center mb-16 uppercase" id="form-title">全球產品諮詢單</h3>
+            
+            <form action="https://formspree.io/f/mgolneze" method="POST" class="space-y-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <input type="text" name="Client_Name" required class="w-full bg-zinc-50 border-none p-6 rounded-3xl text-zinc-900 outline-none focus:ring-2 focus:ring-red-600 shadow-inner" placeholder="姓名 / Full Name" data-placeholder="f_name">
+                    <input type="email" name="Client_Email" required class="w-full bg-zinc-50 border-none p-6 rounded-3xl text-zinc-900 outline-none focus:ring-2 focus:ring-red-600 shadow-inner" placeholder="Email" data-placeholder="f_email">
+                </div>
+                <select name="Category" class="w-full bg-zinc-50 border-none p-6 rounded-3xl text-zinc-900 outline-none appearance-none cursor-pointer shadow-inner font-bold uppercase text-[10px] tracking-widest">
+                    <option value="Retail">單件零售 (Retail)</option>
+                    <option value="Wholesale">全球代理加盟 (Wholesale)</option>
+                    <option value="OEM_RD">技術/引擎開發合作 (R&D)</option>
+                </select>
+                <textarea name="Message" rows="4" required class="w-full bg-zinc-50 border-none p-6 rounded-3xl text-zinc-900 outline-none focus:ring-2 focus:ring-red-600 shadow-inner" placeholder="請註明車種與具體需求..." data-placeholder="f_msg"></textarea>
+                <input type="text" name="_gotcha" style="display:none">
+                <button type="submit" class="w-full bg-red-600 text-white py-6 rounded-3xl font-black uppercase tracking-widest text-sm shadow-xl shadow-red-200 hover:bg-black transition-all">送出諮詢單 / SUBMIT</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center border-t border-zinc-100 bg-white">
+        <img src="images/hirc_logo.png" class="h-10 mx-auto mb-10 opacity-20 grayscale">
+        <p class="text-[9px] font-racing text-zinc-300 tracking-[1em] uppercase italic">© 2026 HIRC MOTO Advanced Research Agency. Global HQ.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            'zh': {
+                'hero_sub': '高精密動力研發', 'hero_title_1': '正時', 'hero_title_2': '驅動', 'hero_slogan': '數據是我們唯一的信仰',
+                'btn_tw': '台灣訂購據點', 'p1_title': '正時傳動系統', 'p2_title': '性能排氣前段', 'p3_title': '競技引擎套件',
+                'f_name': '姓名 / Full Name', 'f_email': 'Email', 'f_msg': '請註明車種與具體需求...', 'form_title': '全球產品諮詢單'
+            },
+            'en': {
+                'hero_sub': 'PRECISION POWER R&D', 'hero_title_1': 'TIMING', 'hero_title_2': 'DRIVE', 'hero_slogan': 'IN DATA WE TRUST',
+                'btn_tw': 'ORDER IN TAIWAN', 'p1_title': 'TIMING CVT SYSTEM', 'p2_title': 'EXHAUST FRONT PIPE', 'p3_title': 'RACING ENGINE KIT',
+                'f_name': 'Full Name', 'f_email': 'Email Address', 'f_msg': 'Please specify models and needs...', 'form_title': 'GLOBAL BUSINESS INQUIRY'
+            }
+        };
+
+        function switchView(view) {
+            const isB2B = (view === 'b2b');
+            document.getElementById('btn-b2c').className = isB2B ? 'view-btn px-8 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all text-zinc-400' : 'view-btn view-active px-8 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all';
+            document.getElementById('btn-b2b').className = isB2B ? 'view-btn view-active px-8 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all' : 'view-btn px-8 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all text-zinc-400';
+            document.querySelectorAll('.price-b2b').forEach(el => el.style.display = isB2B ? 'block' : 'none');
+            document.getElementById('form-title').innerText = isB2B ? (document.documentElement.lang === 'en' ? 'GLOBAL PARTNERSHIP' : '全球加盟代理申請') : (document.documentElement.lang === 'en' ? 'GLOBAL INQUIRY' : '全球產品諮詢單');
+            gsap.from(".studio-card", { duration: 0.8, opacity: 0, y: 30, stagger: 0.1, ease: "power4.out" });
+        }
+
+        function switchLang(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) el.innerText = translations[lang][key];
+            });
+            document.getElementById('btn-zh').className = lang === 'zh' ? 'text-red-600' : 'text-zinc-300';
+            document.getElementById('btn-en').className = lang === 'en' ? 'text-red-600' : 'text-zinc-300';
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to(".parallax-content", { scrollTrigger: { trigger: "header", start: "top top", end: "bottom top", scrub: true }, y: 150, opacity: 0 });
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true });</script>
+</body>
+</html>
